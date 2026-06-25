@@ -1,0 +1,848 @@
+/* ==========================================================================
+   1. VARIABLES DE COLOR Y CONFIGURACIÓN GENERAL (ESTILO ROMAR)
+   ========================================================================== */
+:root {
+  --bg-primary: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;       /* Negro/Gris sofisticado */
+  --text-muted: #64748b;
+  --color-brand: #0f172a;       /* Identidad monocromática */
+  --color-brand-hover: #334155;
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --border-color: #e2e8f0;
+  --radius: 8px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* Formularios individuales centralizados (Login / Registro) */
+main {
+  max-width: 450px;
+  margin: 5rem auto;
+  padding: 2.5rem;
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+  border: 1px solid var(--border-color);
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: var(--text-main);
+}
+
+p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   2. ESTILOS DEL HEADER Y NAVEGACIÓN
+   ========================================================================== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2.5rem;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   3. ESTILOS DEL LOGO GEOMÉTRICO (REPLICANDO TU IMAGEN)
+   ========================================================================== */
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.romar-geometric-logo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  width: 32px;
+  height: 32px;
+  transform: rotate(45deg);
+  transition: transform 0.4s ease;
+}
+
+.spiral {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--text-main);
+}
+
+.spiral::before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 2px solid var(--text-main);
+}
+
+.top-left { border-bottom: none; }
+.top-left::before { bottom: -2px; right: -2px; border-top: none; border-left: none; }
+
+.top-right { border-left: none; }
+.top-right::before { bottom: -2px; left: -2px; border-top: none; border-right: none; }
+
+.bottom-left { border-right: none; }
+.bottom-left::before { top: -2px; right: -2px; border-bottom: none; border-left: none; }
+
+.bottom-right { border-top: none; }
+.bottom-right::before { top: -2px; left: -2px; border-bottom: none; border-right: none; }
+
+header div a:hover .romar-geometric-logo {
+  transform: rotate(135deg);
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--text-main) !important;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+}
+
+.logo-text-accent {
+  color: #64748b;
+}
+/* Agrega "select," al inicio de la regla existente para unificar el diseño */
+input, 
+select {
+  width: 100%;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  background-color: #ffffff;
+  color: var(--text-main);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, 
+select:focus {
+  outline: none;
+  border-color: var(--text-main);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+/* ==========================================================================
+   4. FORMULARIOS E INPUTS
+   ========================================================================== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+form div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+input {
+  width: 100%;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  background-color: #ffffff;
+  color: var(--text-main);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--text-main);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+/* ==========================================================================
+   5. BOTONES GENERALES Y COMPONENTES DE ALERTAS
+   ========================================================================== */
+button, 
+[type="submit"] {
+  width: 100%;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--text-main);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover,
+[type="submit"]:hover {
+  background-color: var(--color-brand-hover);
+}
+
+nav button {
+  width: auto;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  background-color: var(--color-danger);
+}
+
+nav button:hover {
+  background-color: var(--color-danger-hover);
+}
+
+p[style*="color: red"], 
+p[style*="color:red"] {
+  color: #b91c1c !important;
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  padding: 0.8rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.success-banner {
+  color: #15803d !important;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 0.8rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+/* ==========================================================================
+   6. CONTENEDORES Y MAQUETACIÓN DEL HOME PANEL
+   ========================================================================== */
+.crud-container {
+  max-width: 1100px;
+  margin: 4rem auto;
+  padding: 0 2rem;
+}
+
+.crud-container h1 {
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+/* Pestañas de Navegación del Módulo */
+.tab-menu {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 2.5rem;
+  overflow-x: auto;
+}
+
+.tab-menu button {
+  width: auto;
+  background-color: transparent;
+  color: var(--text-muted);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  border-bottom: none;
+  transition: all 0.2s ease;
+}
+
+.tab-menu button:hover {
+  background-color: rgba(15, 23, 42, 0.03);
+  color: var(--text-main);
+}
+
+.tab-menu button.active-tab {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--border-color);
+  margin-bottom: -2px;
+  border-bottom: 2px solid var(--bg-card);
+}
+
+.tab-content-wrapper {
+  width: 100%;
+}
+
+/* Contenedor para centrar el formulario de alta/edición */
+.form-center-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.form-card-container {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--bg-card);
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.02);
+  margin: 0 auto;
+}
+
+.form-card-container h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.edit-actions-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 0.5rem;
+}
+
+.cancel-btn {
+  background-color: #64748b !important;
+}
+
+.cancel-btn:hover {
+  background-color: #475569 !important;
+}
+
+/* ==========================================================================
+   7. GRID RESPONSIVO PARA LAS LISTAS DE TARJETAS
+   ========================================================================== */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.product-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.01);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-height: 180px;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.04);
+}
+
+.product-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.25rem;
+}
+
+.category-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  background-color: #f1f5f9;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.product-card .price {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-top: 0.75rem;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.75rem;
+}
+
+.status-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 50px;
+}
+
+.in-stock {
+  background-color: #e6fcf5;
+  color: #0c8599;
+}
+
+.out-of-stock {
+  background-color: #fff5f5;
+  color: #e03131;
+}
+
+.stock-count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Botones dentro de las tarjetas (Editar/Eliminar) */
+.action-card-btn {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.55rem;
+  font-size: 0.85rem;
+}
+
+.edit-color { background-color: #475569; }
+.edit-color:hover { background-color: #334155; }
+
+.delete-color { background-color: var(--color-danger); }
+.delete-color:hover { background-color: var(--color-danger-hover); }
+
+/* Estados Extras */
+.empty-message {
+  text-align: center;
+  padding: 4rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.loading-box {
+  display: flex;
+  justify-content: center;
+  margin-top: 12rem;
+}
+
+/* ==========================================================================
+   8. VISTA DE PERFIL Y ESTADÍSTICAS (DASHBOARD)
+   ========================================================================== */
+.profile-container {
+  max-width: 550px;
+  margin: 4rem auto;
+}
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+/* Avatar dinámico estilo Romar */
+.profile-avatar {
+  width: 70px;
+  height: 70px;
+  background-color: var(--text-main);
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+}
+
+.profile-header h1 {
+  margin-bottom: 0.25rem;
+}
+
+.profile-header .subtitle {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+/* Tarjeta de Información */
+.profile-info-card {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.profile-info-card h3,
+.profile-stats-section h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  font-size: 0.95rem;
+  border-bottom: 1px dashed #f1f5f9;
+}
+
+.info-row span {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.info-row strong {
+  color: var(--text-main);
+}
+
+/* Cuadrícula de Métricas */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.stat-box {
+  background-color: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Caja de alerta si hay stock en cero */
+.stat-box.alert-box {
+  background-color: #fff5f5;
+  border-color: rgba(239, 68, 68, 0.15);
+}
+
+.stat-box.alert-box .stat-number {
+  color: var(--color-danger);
+}
+
+/* ==========================================================================
+   9. VISTA DE POLÍTICAS Y SERVICIOS (DOCUMENTO EDITORIAL)
+   ========================================================================== */
+.legal-container {
+  max-width: 760px;
+  margin: 2rem auto 5rem auto;
+  padding: 0 1.5rem;
+}
+
+.legal-back-nav {
+  margin-bottom: 2rem;
+}
+
+.back-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--text-main);
+}
+
+.legal-header {
+  border-bottom: 2px solid var(--text-main);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.legal-header h1 {
+  text-align: left;
+  font-size: 2.2rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.legal-date {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.legal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.legal-section h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
+}
+
+.legal-section p {
+  font-size: 1rem;
+  color: #334155; /* Un tono gris intermedio muy legible para textos largos */
+  line-height: 1.6;
+  text-align: justify;
+  margin-bottom: 0;
+}
+
+.legal-section code {
+  background-color: #f1f5f9;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+.legal-footer {
+  margin-top: 4rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
+  text-align: center;
+}
+
+.legal-footer p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+/* ==========================================================================
+   10. PANTALLA DE BIENVENIDA (HOME LANDING VIEW)
+   ========================================================================== */
+.welcome-main-card {
+  max-width: 580px;
+  text-align: center;
+  margin: 6rem auto;
+  padding: 3.5rem 2.5rem;
+}
+
+.welcome-main-card h1 {
+  font-size: 2.25rem;
+  margin-bottom: 1rem;
+}
+
+.welcome-description {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.welcome-logged-zone p {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Zona de botones para invitados */
+.welcome-guest-zone {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* Botón Principal (Estilo Romar Oscuro) */
+.welcome-btn-primary {
+  display: inline-block;
+  width: auto;
+  padding: 0.85rem 2rem;
+  background-color: var(--text-main);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.welcome-btn-primary:hover {
+  background-color: var(--color-brand-hover);
+  transform: translateY(-1px);
+}
+
+/* Botón Secundario (Estilo Gris Muted de asistencia) */
+.welcome-btn-secondary {
+  display: inline-block;
+  width: auto;
+  padding: 0.85rem 2rem;
+  background-color: #f1f5f9;
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.welcome-btn-secondary:hover {
+  background-color: #e2e8f0;
+  transform: translateY(-1px);
+}
+
+/* Ajuste responsivo para celulares */
+@media (max-width: 480px) {
+  .welcome-guest-zone {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .welcome-btn-primary,
+  .welcome-btn-secondary {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   11. VENTANA MODAL (DETALLE INDIVIDUAL POR ID)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.4); /* Fondo oscuro translúcido */
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-card {
+  background-color: var(--bg-card);
+  width: 100%;
+  max-width: 460px;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  border: 1px solid var(--border-color);
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.close-modal-btn {
+  width: auto;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.75rem;
+  padding: 0;
+  line-height: 1;
+}
+
+.close-modal-btn:hover {
+  background: transparent;
+  color: var(--color-danger);
+}
+
+.modal-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal-body p {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.modal-body code {
+  background-color: #f1f5f9;
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.detail-color {
+  background-color: #f1f5f9;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.detail-color:hover {
+  background-color: #e2e8f0;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
