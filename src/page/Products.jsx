@@ -1,6 +1,8 @@
 import { useEffect, useState, useContext } from 'react'
 import { AuthContext } from '../context/AuthContext'
 import { PRODUCT_CATEGORIES } from '../data/productsData'
+import { useSearchParams } from 'react-router-dom'
+
 
 const Products = () => {
   const { isAuthenticated } = useContext(AuthContext)
@@ -24,10 +26,12 @@ const Products = () => {
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [showModal, setShowModal] = useState(false)
 
-  // Estados para el control de Query Params
-const [page, setPage] = useState(1)
-const [sort, setSort] = useState('asc') // 'asc' o 'desc'
-const [filterCategory, setFilterCategory] = useState('') // Categoría para filtrar
+const [searchParams] = useSearchParams()
+
+const page = searchParams.get('page') || 1
+const limit = searchParams.get('limit') || 10
+const sort = searchParams.get('sort') || 'asc'
+const filterCategory = searchParams.get('filter') || ''
 
 // Estado opcional para guardar los metadatos de paginación que devuelve el backend
 const [paginationData, setPaginationData] = useState({ totalPages: 1 })
@@ -49,12 +53,11 @@ const fetchProducts = async () => {
 
     // CONSTRUIR URL DINÁMICA: Concatenamos los query params exigidos
     // Empezamos con la paginación y orden básicos
-    let finalUrl = `${API_URL}?page=${page}&limit=10&sort=${sort}`
+   let finalUrl = `${API_URL}?page=${page}&limit=${limit}&sort=${sort}`
 
-    // Si el usuario seleccionó una categoría, sumamos el formato de filtro exigido (?filter=category:food)
-    if (filterCategory) {
-      finalUrl += `&filter=category:${filterCategory}`
-    }
+if (filterCategory) {
+  finalUrl += `&filter=${filterCategory}`
+}
 
     const response = await fetch(finalUrl, {
       method: 'GET',
@@ -93,7 +96,7 @@ useEffect(() => {
     setError('Inicia sesión para gestionar tus productos.')
     setLoading(false)
   }
-}, [isAuthenticated, page, sort, filterCategory]) // <- Escuchas añadidas aquí
+}, [isAuthenticated, page, limit, sort, filterCategory]) // <- Escuchas añadidas aquí
 
 
   // 2. OBTENER UN ÚNICO PRODUCTO POR ID (GET /products/:id)
