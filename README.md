@@ -1,28 +1,37 @@
-
 # Front-end Users & Products 🚀
 
-Este es el repositorio del frontend para la gestión de usuarios y productos. Está desarrollado utilizando **React** y empaquetado con **Vite** para ofrecer una experiencia de usuario rápida y optimizada.
+Este es el repositorio del frontend para la gestión de usuarios y productos. Está desarrollado utilizando **React** y empaquetado con **Vite**. 
+
+La aplicación está diseñada para ejecutarse en un **entorno local** y requiere comunicarse con el servidor backend en funcionamiento para poder listar, crear o modificar los datos.
 
 ---
 
 ## 🛠️ Tecnologías Utilizadas
 
 * **React** - Librería de JavaScript para construir interfaces de usuario.
-* **Vite** - Herramienta de construcción y empaquetado de última generación.
+* **Vite** - Herramienta de construcción y empaquetado rápida para el desarrollo.
 * **JavaScript (ES6+)** - Lenguaje de programación principal.
-* **CSS3** - Estilos y diseño visual de la aplicación.
+* **CSS3** - Estilos y diseño visual de la interfaz.
 
 ---
 
 ## 🤖 Créditos de Desarrollo
 
-Este proyecto fue estructurado, desarrollado y optimizado con la ayuda de la inteligencia artificial **Gemini** de Google, facilitando las mejores prácticas de código y la configuración para su despliegue en producción.
+Este proyecto fue estructurado, desarrollado y optimizado con la ayuda de la inteligencia artificial **Gemini** de Google, facilitando las mejores prácticas de código y configuraciones del ecosistema React.
 
 ---
 
-## 💻 Instalación y Configuración Local
+## 📋 Requisitos Previos
 
-Para ejecutar este proyecto en tu entorno local, sigue estos pasos:
+Antes de levantar este frontend, asegúrate de cumplir con lo siguiente:
+1. Tener instalado [Node.js](https://nodejs.org) en tu equipo.
+2. **Tener el servidor Backend encendido y corriendo** (por defecto en `http://localhost:5000` o el puerto que use tu API).
+
+---
+
+## 💻 Instalación y Ejecución Local
+
+Sigue estos pasos en tu terminal para levantar el entorno de desarrollo:
 
 1. **Clonar el repositorio:**
    ```bash
@@ -34,15 +43,16 @@ Para ejecutar este proyecto en tu entorno local, sigue estos pasos:
    cd Front-end-users-products
    ```
 
-3. **Instalar las dependencias:**
+3. **Instalar las dependencias de Node:**
    ```bash
    npm install
    ```
 
-4. **Configurar las variables de entorno:**
-   Crea un archivo `.env` en la raíz del proyecto y añade la URL de tu API/Servidor backend:
-   ```env
-   VITE_API_URL=http://localhost:5000
+4. **Configurar el enlace con el Backend:**
+   Verifica que los componentes de la carpeta `src/` (como las llamadas `fetch` ) apunten correctamente a la dirección de tu servidor local en funcionamiento:
+   ```javascript
+   // Ejemplo de conexión local en el código:
+   const respuesta = await fetch("http://localhost:3000/api/users");
    ```
 
 5. **Iniciar el servidor de desarrollo:**
@@ -50,12 +60,12 @@ Para ejecutar este proyecto en tu entorno local, sigue estos pasos:
    npm run dev
    ```
 
+Una vez ejecutado el comando, la terminal te proporcionará un enlace local (normalmente `http://localhost:5173`) para abrir la aplicación en tu navegador.
+
 ---
 
 ## 📦 Comandos Disponibles
 
-* `npm run dev`: Inicia el servidor local de desarrollo.
+* `npm run dev`: Inicia el servidor local de desarrollo con recarga rápida (HMR).
+* `npm run build`: Compila y optimiza la aplicación para producción en la carpeta `dist`.
 
-## 🚀 Despliegue (Production)
-
-Este proyecto está optimizado para ser desplegado como un **Static Site** en plataformas como **Render**
