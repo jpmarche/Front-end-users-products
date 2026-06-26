@@ -1,16 +1,61 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Front-end Users & Products 🚀
 
-Currently, two official plugins are available:
+Este es el repositorio del frontend para la gestión de usuarios y productos. Está desarrollado utilizando **React** y empaquetado con **Vite** para ofrecer una experiencia de usuario rápida y optimizada.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🛠️ Tecnologías Utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **React** - Librería de JavaScript para construir interfaces de usuario.
+* **Vite** - Herramienta de construcción y empaquetado de última generación.
+* **JavaScript (ES6+)** - Lenguaje de programación principal.
+* **CSS3** - Estilos y diseño visual de la aplicación.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🤖 Créditos de Desarrollo
+
+Este proyecto fue estructurado, desarrollado y optimizado con la ayuda de la inteligencia artificial **Gemini** de Google, facilitando las mejores prácticas de código y la configuración para su despliegue en producción.
+
+---
+
+## 💻 Instalación y Configuración Local
+
+Para ejecutar este proyecto en tu entorno local, sigue estos pasos:
+
+1. **Clonar el repositorio:**
+   ```bash
+   git clone https://github.com
+   ```
+
+2. **Navegar al directorio del proyecto:**
+   ```bash
+   cd Front-end-users-products
+   ```
+
+3. **Instalar las dependencias:**
+   ```bash
+   npm install
+   ```
+
+4. **Configurar las variables de entorno:**
+   Crea un archivo `.env` en la raíz del proyecto y añade la URL de tu API/Servidor backend:
+   ```env
+   VITE_API_URL=http://localhost:5000
+   ```
+
+5. **Iniciar el servidor de desarrollo:**
+   ```bash
+   npm run dev
+   ```
+
+---
+
+## 📦 Comandos Disponibles
+
+* `npm run dev`: Inicia el servidor local de desarrollo.
+
+## 🚀 Despliegue (Production)
+
+Este proyecto está optimizado para ser desplegado como un **Static Site** en plataformas como **Render**
